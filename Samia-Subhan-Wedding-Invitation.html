@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Samia &amp; Subhan — Royal Wedding Invitation</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cinzel, Cormorant Garamond, Great Vibes, Inter, Noto Nastaliq Urdu -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@400;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Inter:wght@300;400;500;600&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cinzel: ['Cinzel', 'serif'],
+            cormorant: ['Cormorant Garamond', 'serif'],
+            script: ['Great Vibes', 'cursive'],
+            sans: ['Inter', 'sans-serif'],
+            urdu: ['Noto Nastaliq Urdu', 'Amiri', 'serif'],
+          },
+          colors: {
+            emeraldRoyal: '#063729',
+            emeraldDeep: '#04241b',
+            ivorySilk: '#FCF9F2',
+            champagne: '#F4EBD9',
+            goldAntique: '#C5A059',
+            goldBright: '#E6C67A',
+            marigold: '#E89B25',
+            henna: '#1E5631',
+            magentaRoyal: '#A61C58',
+            crimsonRoyal: '#6E1324',
+            maroonDeep: '#3D0712',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --gold-foil: linear-gradient(135deg, #b38728 0%, #f5df8a 28%, #d4af37 52%, #fff3bd 76%, #9c7220 100%);
+      --gold-text: linear-gradient(135deg, #b88a28 0%, #f5df8a 50%, #c59b37 100%);
+    }
+
+    body {
+      background-color: #160208;
+      color: #fff9ed;
+      overflow-x: hidden;
+      transition: background 0.7s ease, color 0.5s ease;
+    }
+
+    body.theme-mehndi {
+      background: radial-gradient(circle at top, #3b0918 0%, #22040d 55%, #120106 100%);
+    }
+    body.theme-baraat {
+      background: radial-gradient(circle at top, #4a0b1d 0%, #2a0610 55%, #160208 100%);
+    }
+    body.theme-walima {
+      background: radial-gradient(circle at top, #340815 0%, #1e040c 55%, #120106 100%);
+    }
+
+    .gold-foil-text {
+      background: var(--gold-text);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .gold-foil-bg {
+      background: var(--gold-foil);
+    }
+
+    .gold-border {
+      border: 1.5px solid rgba(212, 175, 55, 0.55);
+      box-shadow: 0 18px 45px -12px rgba(0, 0, 0, 0.65), inset 0 0 24px rgba(212, 175, 55, 0.12);
+    }
+
+    .paper-texture {
+      background-image: radial-gradient(rgba(212, 175, 55, 0.12) 1px, transparent 0),
+                        radial-gradient(rgba(255, 249, 237, 0.04) 1px, transparent 0);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+    }
+
+    /* 1. ROYAL SHADI HALL GATE (#gateOverlay) */
+    #gateOverlay {
+      perspective: 1800px;
+      transition: opacity 0.85s ease, visibility 0.85s ease;
+    }
+    #gateOverlay.gate-fading {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .gate-door {
+      transition: transform 1.4s cubic-bezier(0.77, 0, 0.175, 1);
+      backface-visibility: hidden;
+      will-change: transform;
+    }
+    .gate-left {
+      transform-origin: left center;
+    }
+    .gate-right {
+      transform-origin: right center;
+    }
+    #gateOverlay.gate-opened .gate-left {
+      transform: rotateY(-106deg) translateX(-10%);
+    }
+    #gateOverlay.gate-opened .gate-right {
+      transform: rotateY(106deg) translateX(10%);
+    }
+    #gateOverlay.gate-opened .gate-crest-wrapper {
+      opacity: 0;
+      transform: scale(1.18);
+      pointer-events: none;
+    }
+
+    .mughal-jali {
+      background-image:
+        radial-gradient(circle at 50% 50%, rgba(245, 223, 138, 0.16) 2px, transparent 2.5px),
+        linear-gradient(45deg, rgba(212, 175, 55, 0.1) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(212, 175, 55, 0.1) 25%, transparent 25%);
+      background-size: 28px 28px;
+    }
+
+    .chandelier-glow {
+      background: radial-gradient(circle at 50% 0%, rgba(245, 223, 138, 0.28) 0%, rgba(212, 175, 55, 0.08) 38%, transparent 72%);
+    }
+
+    @keyframes pulseGold {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 223, 138, 0.7), 0 15px 35px rgba(0,0,0,0.75); }
+      50% { box-shadow: 0 0 0 18px rgba(245, 223, 138, 0), 0 15px 35px rgba(0,0,0,0.75); }
+    }
+    .gate-crest-btn {
+      animation: pulseGold 2.4s infinite;
+      transition: transform 0.3s ease;
+    }
+    .gate-crest-btn:hover {
+      transform: scale(1.06);
+    }
+
+    @keyframes eqBounce {
+      0%, 100% { height: 22%; }
+      50% { height: 96%; }
+    }
+    .eq-bar {
+      width: 3.5px;
+      border-radius: 9999px;
+      height: 25%;
+      transition: height 0.2s ease;
+    }
+    .eq-playing .eq-bar:nth-child(1) { animation: eqBounce 0.65s infinite ease-in-out 0.0s; }
+    .eq-playing .eq-bar:nth-child(2) { animation: eqBounce 0.50s infinite ease-in-out 0.15s; }
+    .eq-playing .eq-bar:nth-child(3) { animation: eqBounce 0.75s infinite ease-in-out 0.30s; }
+    .eq-playing .eq-bar:nth-child(4) { animation: eqBounce 0.55s infinite ease-in-out 0.10s; }
+
+    .jharokha-arch {
+      border-radius: 9999px 9999px 20px 20px;
+    }
+
+    @keyframes fallPetal {
+      0% { transform: translateY(-10vh) rotate(0deg) translateX(0px); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(540deg) translateX(40px); opacity: 0; }
+    }
+    .petal-particle {
+      position: fixed;
+      top: -5%;
+      z-index: 60;
+      pointer-events: none;
+      animation: fallPetal linear forwards;
+    }
+
+    #blessings-wheel {
+      transition: transform 4.2s cubic-bezier(0.17, 0.89, 0.24, 1);
+    }
+
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .mandala-spin {
+      animation: slowSpin 70s linear infinite;
+    }
+  </style>
+</head>
+<body class="paper-texture theme-mehndi selection:bg-goldBright selection:text-[#2a0610]">
+
+  <!-- PRE-WIRED EVENT AUDIO PLAYERS (assets/mehndi-song.wav, baraat-song.wav, walima-song.wav) -->
+  <audio id="audio-mehndi" preload="auto" loop></audio>
+  <audio id="audio-baraat" preload="auto" loop></audio>
+  <audio id="audio-walima" preload="auto" loop></audio>
+
+  <!-- 1. ROYAL SHADI HALL GATE -->
+  <div id="gateOverlay" role="dialog" aria-label="Royal Shadi Hall Gate" class="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-[#160208]">
+    <div class="chandelier-glow absolute inset-0 pointer-events-none z-10"></div>
+
+    <div class="gate-door gate-left relative w-1/2 h-full bg-gradient-to-br from-[#3d0918] via-[#2a0610] to-[#160208] mughal-jali border-r-2 border-[#d4af37]/75 flex items-center justify-end overflow-hidden">
+      <div class="absolute inset-3 sm:inset-6 border-2 border-[#d4af37]/45 rounded-l-3xl pointer-events-none"></div>
+      <svg class="w-56 h-56 sm:w-80 sm:h-80 text-[#f5df8a]/25 -mr-28 sm:-mr-40" viewBox="0 0 200 200" fill="none">
+        <circle cx="100" cy="100" r="92" stroke="currentColor" stroke-width="2" stroke-dasharray="5 5"/>
+        <circle cx="100" cy="100" r="72" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M100 8 L116 84 L192 100 L116 116 L100 192 L84 116 L8 100 L84 84 Z" stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+    </div>
+
+    <div class="gate-door gate-right relative w-1/2 h-full bg-gradient-to-bl from-[#3d0918] via-[#2a0610] to-[#160208] mughal-jali border-l-2 border-[#d4af37]/75 flex items-center justify-start overflow-hidden">
+      <div class="absolute inset-3 sm:inset-6 border-2 border-[#d4af37]/45 rounded-r-3xl pointer-events-none"></div>
+      <svg class="w-56 h-56 sm:w-80 sm:h-80 text-[#f5df8a]/25 -ml-28 sm:-ml-40" viewBox="0 0 200 200" fill="none">
+        <circle cx="100" cy="100" r="92" stroke="currentColor" stroke-width="2" stroke-dasharray="5 5"/>
+        <circle cx="100" cy="100" r="72" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M100 8 L116 84 L192 100 L116 116 L100 192 L84 116 L8 100 L84 84 Z" stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+    </div>
+
+    <div class="gate-crest-wrapper absolute z-20 flex flex-col items-center text-center px-6 transition-all duration-700">
+      <div class="flex items-center gap-6 mb-2 text-[#f5df8a]/80 text-xl sm:text-2xl">
+        <span>🏮</span>
+        <p class="font-urdu text-[#f5df8a] text-2xl sm:text-3xl leading-loose">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</p>
+        <span>🏮</span>
+      </div>
+
+      <p class="font-cinzel text-xs sm:text-sm uppercase tracking-[0.35em] text-[#fff9ed]/90 mb-5">
+        Royal Shadi Hall Entrance
+      </p>
+
+      <button id="open-hall-btn" type="button" aria-label="Tap to Open Shadi Hall Gate" class="gate-crest-btn group relative w-40 h-40 sm:w-44 sm:h-44 rounded-full gold-foil-bg p-1.5 flex items-center justify-center cursor-pointer focus:outline-none">
+        <div class="w-full h-full rounded-full bg-gradient-to-br from-[#4d0c1e] via-[#2a0610] to-[#160208] border-2 border-[#f5df8a] flex flex-col items-center justify-center shadow-inner px-3">
+          <span class="font-script text-3xl sm:text-4xl text-[#f5df8a] drop-shadow">S &amp; S</span>
+          <span class="font-cinzel text-[9.5px] sm:text-[10.5px] tracking-[0.14em] uppercase text-[#fff9ed] font-bold mt-1.5 leading-snug">
+            Tap to Open<br/>Shadi Hall Gate
+          </span>
+        </div>
+      </button>
+
+      <h1 id="gate-couple-title" class="font-script text-5xl sm:text-6xl text-[#f5df8a] mt-6 drop-shadow">Samia &amp; Subhan</h1>
+    </div>
+  </div>
+
+  <!-- FLOATING MUSIC CONTROLLER & PETAL SHOWER BAR -->
+  <div class="fixed bottom-4 right-4 z-40 flex flex-col gap-2 items-end">
+    <button id="petal-btn" type="button" class="flex items-center gap-2 px-4 py-2 rounded-full bg-[#2a0610]/95 text-[#f5df8a] border border-[#d4af37]/70 shadow-xl backdrop-blur-md hover:scale-105 active:scale-95 transition cursor-pointer">
+      <span>✨</span>
+      <span class="font-cinzel text-xs font-semibold tracking-wider">Shower Petals</span>
+    </button>
+
+    <button id="music-toggle-btn" type="button" class="flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-[#160208]/95 text-[#fff9ed] border border-[#d4af37]/70 shadow-xl backdrop-blur-md hover:scale-105 active:scale-95 transition cursor-pointer">
+      <div id="music-eq" class="flex items-end gap-0.5 h-4">
+        <span class="eq-bar bg-[#f5df8a]"></span>
+        <span class="eq-bar bg-[#f5df8a]"></span>
+        <span class="eq-bar bg-[#f5df8a]"></span>
+        <span class="eq-bar bg-[#f5df8a]"></span>
+      </div>
+      <span id="music-status-label" class="font-cinzel text-xs tracking-wider text-[#f5df8a]">Play Song</span>
+    </button>
+  </div>
+
+  <!-- Toast Message Banner -->
+  <div id="toast-box" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-[#2a0610] text-[#fff9ed] border border-[#f5df8a]/70 shadow-2xl font-cormorant text-lg tracking-wide opacity-0 pointer-events-none transition-all duration-300 text-center max-w-[92vw]">
+    Welcome to Samia &amp; Subhan's Royal Celebration! ✨
+  </div>
+
+  <!-- MAIN INVITATION CONTENT -->
+  <main id="invitation-card" class="max-w-5xl mx-auto px-4 sm:px-8 py-8 sm:py-12 space-y-12 sm:space-y-16">
+
+    <!-- HERO SECTION -->
+    <section class="relative rounded-3xl bg-gradient-to-b from-[#360815] via-[#2a0610] to-[#190309] gold-border p-6 sm:p-12 text-center overflow-hidden">
+      <svg class="absolute -top-16 -left-16 w-52 h-52 text-[#f5df8a]/10 mandala-spin pointer-events-none" viewBox="0 0 200 200" fill="none">
+        <circle cx="100" cy="100" r="88" stroke="currentColor" stroke-width="2" stroke-dasharray="6 4"/>
+        <path d="M100 12 L118 82 L188 100 L118 118 L100 188 L82 118 L12 100 L82 82 Z" stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+
+      <div class="relative z-10 max-w-2xl mx-auto">
+        <p class="font-urdu text-2xl sm:text-3xl text-[#f5df8a] mb-2 leading-loose">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</p>
+        <p class="font-cinzel text-[11px] sm:text-xs uppercase tracking-[0.28em] text-[#f5df8a] font-semibold mb-5">
+          Together with their beloved families
+        </p>
+
+        <!-- Couple Portrait Frame -->
+        <div class="mx-auto w-52 h-64 sm:w-60 sm:h-72 jharokha-arch p-2 gold-foil-bg shadow-2xl mb-6">
+          <div class="w-full h-full jharokha-arch overflow-hidden bg-gradient-to-b from-[#2a0610] to-[#160208] flex flex-col items-center justify-center relative">
+            <img id="couple-photo" src="assets/couple-samia-subhan.jpg" alt="Samia &amp; Subhan" class="w-full h-full object-cover" />
+          </div>
+        </div>
+
+        <h1 id="hero-couple-names" class="font-script text-6xl sm:text-8xl gold-foil-text py-1 leading-tight">
+          Samia &amp; Subhan
+        </h1>
+
+        <p class="font-cormorant italic text-xl sm:text-2xl text-[#fff9ed]/95 mt-2">
+          Cordially invite you to grace the royal wedding celebrations of Samia &amp; Subhan with your presence &amp; prayers
+        </p>
+      </div>
+    </section>
+
+    <!-- THREE SEPARATE EVENTS SECTION (MEHNDI | BARAAT | WALIMA) -->
+    <section id="events-section" class="rounded-3xl gold-border overflow-hidden shadow-2xl transition-all duration-700">
+      <div class="bg-[#160208] p-3 sm:p-4 border-b border-[#d4af37]/45 flex flex-wrap items-center justify-center gap-2.5 sm:gap-4">
+        <button onclick="selectEvent('mehndi')" id="tab-mehndi" type="button" class="px-5 py-2.5 rounded-full font-cinzel text-xs sm:text-sm font-bold uppercase tracking-wider transition cursor-pointer flex items-center gap-2">
+          <span>🌼</span> Mehndi
+        </button>
+        <button onclick="selectEvent('baraat')" id="tab-baraat" type="button" class="px-5 py-2.5 rounded-full font-cinzel text-xs sm:text-sm font-bold uppercase tracking-wider transition cursor-pointer flex items-center gap-2">
+          <span>👑</span> Baraat
+        </button>
+        <button onclick="selectEvent('walima')" id="tab-walima" type="button" class="px-5 py-2.5 rounded-full font-cinzel text-xs sm:text-sm font-bold uppercase tracking-wider transition cursor-pointer flex items-center gap-2">
+          <span>✨</span> Walima
+        </button>
+      </div>
+
+      <div id="event-panel" class="p-6 sm:p-12 transition-all duration-700 relative overflow-hidden bg-gradient-to-br from-[#3b0918] via-[#2a0610] to-[#160208] text-[#fff9ed]">
+        <div class="relative z-10 max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+
+          <!-- Event Photo Frame -->
+          <div class="md:col-span-5 flex flex-col items-center">
+            <div class="w-56 h-72 sm:w-64 sm:h-80 jharokha-arch p-2 gold-foil-bg shadow-2xl">
+              <div class="w-full h-full jharokha-arch overflow-hidden bg-[#160208] flex flex-col items-center justify-center text-center relative">
+                <img id="event-photo" src="assets/event-mehndi.jpg" alt="Event Portrait" class="w-full h-full object-cover" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Event Details & Dedicated Song Bar -->
+          <div class="md:col-span-7 text-center md:text-left space-y-5">
+            <div>
+              <span id="ev-badge" class="inline-block px-4 py-1 rounded-full text-xs font-cinzel font-bold uppercase tracking-[0.22em] mb-3 bg-[#f5df8a] text-[#2a0610]">
+                🌼 Mehndi Celebration
+              </span>
+              <h2 id="ev-title" class="font-cormorant text-4xl sm:text-5xl font-bold text-[#f5df8a]">
+                Mehndi Ki Raat
+              </h2>
+              <p id="ev-urdu" class="font-urdu text-xl sm:text-2xl text-[#fff9ed] mt-1 leading-loose">
+                مہندی لگانے کی رات آ گئی
+              </p>
+              <p id="ev-desc" class="font-cormorant italic text-lg sm:text-xl text-[#fff9ed]/90 mt-2">
+                Phoolon ki khushbu, dholki ki thaap, aur khushiyon bhari mehfil Samia &amp; Subhan ke sang.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-left">
+              <div class="p-3.5 rounded-2xl bg-[#160208]/75 border border-[#d4af37]/35">
+                <p class="font-cinzel text-[10px] uppercase tracking-widest text-[#f5df8a]">📅 Date</p>
+                <p id="ev-date" class="font-cormorant text-xl font-bold text-[#fff9ed] mt-0.5">Friday, 25 December 2026</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-[#160208]/75 border border-[#d4af37]/35">
+                <p class="font-cinzel text-[10px] uppercase tracking-widest text-[#f5df8a]">🕰️ Time</p>
+                <p id="ev-time" class="font-cormorant text-xl font-bold text-[#fff9ed] mt-0.5">7:30 PM Onwards</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-[#160208]/75 border border-[#d4af37]/35 sm:col-span-2">
+                <p class="font-cinzel text-[10px] uppercase tracking-widest text-[#f5df8a]">📍 Venue</p>
+                <p id="ev-venue" class="font-cormorant text-xl font-bold text-[#fff9ed] mt-0.5">The Royal Courtyard, Lahore</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-[#160208]/75 border border-[#d4af37]/35">
+                <p class="font-cinzel text-[10px] uppercase tracking-widest text-[#f5df8a]">👘 Dress Code</p>
+                <p id="ev-dress" class="font-cormorant text-lg font-bold text-[#fff9ed] mt-0.5">Burgundy, Gold &amp; Festive Hues</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-[#160208]/75 border border-[#d4af37]/35">
+                <p class="font-cinzel text-[10px] uppercase tracking-widest text-[#f5df8a]">💌 Note</p>
+                <p id="ev-note" class="font-cormorant italic text-lg text-[#fff9ed]/95 mt-0.5">Dholki beats, henna &amp; warm family merriment.</p>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-[#160208]/85 border border-[#d4af37]/45 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <button onclick="toggleMusic()" type="button" class="w-10 h-10 rounded-full gold-foil-bg text-[#2a0610] flex items-center justify-center font-bold shadow cursor-pointer hover:scale-105 transition">
+                  ▶
+                </button>
+                <div class="text-left">
+                  <p class="font-cinzel text-[10px] uppercase tracking-widest text-[#f5df8a]">Event Song</p>
+                  <p id="ev-song-title" class="font-cormorant text-lg font-bold text-[#fff9ed]">Mehndi Dholki &amp; Tappe ♪</p>
+                </div>
+              </div>
+              <span class="font-sans text-[11px] text-[#fff9ed]/75">Click event tab to switch song</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE WEDDING MINI-GAMES -->
+    <section class="rounded-3xl bg-gradient-to-b from-[#340815] via-[#2a0610] to-[#160208] text-[#fff9ed] p-6 sm:p-12 gold-border shadow-2xl">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="font-cinzel text-xs uppercase tracking-[0.3em] text-[#f5df8a]">Royal Court Festivities</span>
+        <h2 class="font-cormorant text-4xl sm:text-5xl font-bold text-[#fff9ed] mt-1">Wedding Mini-Games</h2>
+        <p class="font-sans text-xs sm:text-sm text-[#fff9ed]/80 mt-2">
+          Playful wedding fun for Samia &amp; Subhan's guests!
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+
+        <!-- GAME 1: JOOTA CHUPAI -->
+        <div class="rounded-2xl bg-[#160208]/75 border border-[#d4af37]/45 p-6 backdrop-blur-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-3 py-1 rounded-full bg-[#f5df8a]/20 text-[#f5df8a] font-cinzel text-xs tracking-wider">👞 Joota Chupai</span>
+              <span id="joota-badge" class="font-cinzel text-xs text-[#fff9ed]/80">Find Subhan's Shoe</span>
+            </div>
+
+            <h3 class="font-cormorant text-2xl sm:text-3xl font-bold text-[#f5df8a] mb-2">
+              Subhan ka Joota Kahan Chhupa Hai?
+            </h3>
+            <p id="joota-hint" class="font-sans text-xs sm:text-sm text-[#fff9ed]/85 mb-5">
+              Samia's side has tucked Subhan's royal shoe under one of these 6 cushions/baskets. Tap to find it for pure fun!
+            </p>
+
+            <div id="joota-grid" class="grid grid-cols-3 gap-3 my-4"></div>
+
+            <div id="joota-win-box" class="hidden mt-4 p-4 rounded-xl bg-[#2a0610] border border-[#f5df8a]/60 text-center">
+              <p class="font-cormorant italic text-xl text-[#f5df8a] font-bold">
+                🎉 Joota Mil Gaya! Samia's squad celebrates the playful win!
+              </p>
+              <p class="font-sans text-xs text-[#fff9ed]/90 mt-1">
+                Subhan now owes a royal smile, a dramatic salute, and extra laughs for the crowd! 😄
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-[#d4af37]/25 flex items-center justify-between">
+            <span id="joota-attempts" class="font-cinzel text-xs text-[#f5df8a]">Attempts: 0</span>
+            <button onclick="resetJootaGame()" type="button" class="px-4 py-1.5 rounded-full gold-foil-bg text-[#2a0610] font-cinzel text-xs font-bold hover:scale-105 transition cursor-pointer">
+              Hide Again ↻
+            </button>
+          </div>
+        </div>
+
+        <!-- GAME 2: SPIN THE FUN & BLESSINGS WHEEL -->
+        <div class="rounded-2xl bg-[#160208]/75 border border-[#d4af37]/45 p-6 backdrop-blur-sm flex flex-col justify-between items-center text-center">
+          <div class="w-full">
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-3 py-1 rounded-full bg-[#f5df8a]/20 text-[#f5df8a] font-cinzel text-xs tracking-wider">🎡 Fun &amp; Blessings Wheel</span>
+              <span class="font-cinzel text-xs text-[#fff9ed]/80">Tap to Spin</span>
+            </div>
+
+            <h3 class="font-cormorant text-2xl sm:text-3xl font-bold text-[#f5df8a] mb-2">
+              Spin the Fun &amp; Blessings Wheel
+            </h3>
+            <p class="font-sans text-xs sm:text-sm text-[#fff9ed]/85 mb-5">
+              Spin for lighthearted wedding blessings and playful prompts for Samia &amp; Subhan's celebration!
+            </p>
+
+            <div class="relative w-56 h-56 sm:w-64 sm:h-64 mx-auto my-3 flex items-center justify-center">
+              <div class="absolute -top-3 z-20 w-0 h-0 border-l-[12px] border-l-transparent border-r-[12px] border-r-transparent border-t-[22px] border-t-[#f5df8a] drop-shadow-lg"></div>
+
+              <svg id="blessings-wheel" viewBox="0 0 200 200" class="w-full h-full rounded-full border-4 border-[#f5df8a] shadow-2xl">
+                <g transform="translate(100,100)">
+                  <path d="M0,0 L0,-96 A96,96 0 0,1 83.1,-48 Z" fill="#5e1125"/>
+                  <text x="28" y="-46" fill="#fff9ed" font-size="8.5" font-family="Cinzel" font-weight="bold" transform="rotate(30 28,-46)" text-anchor="middle">Dance Move!</text>
+
+                  <path d="M0,0 L83.1,-48 A96,96 0 0,1 83.1,48 Z" fill="#2a0610"/>
+                  <text x="54" y="3" fill="#f5df8a" font-size="8.5" font-family="Cinzel" font-weight="bold" text-anchor="middle">Royal Selfie</text>
+
+                  <path d="M0,0 L83.1,48 A96,96 0 0,1 0,96 Z" fill="#8f6b1d"/>
+                  <text x="28" y="52" fill="#fff9ed" font-size="8.5" font-family="Cinzel" font-weight="bold" transform="rotate(-30 28,52)" text-anchor="middle">Sweet Treat</text>
+
+                  <path d="M0,0 L0,96 A96,96 0 0,1 -83.1,48 Z" fill="#460a1a"/>
+                  <text x="-28" y="52" fill="#f5df8a" font-size="8.5" font-family="Cinzel" font-weight="bold" transform="rotate(30 -28,52)" text-anchor="middle">Warm Dua</text>
+
+                  <path d="M0,0 L-83.1,48 A96,96 0 0,1 -83.1,-48 Z" fill="#160208"/>
+                  <text x="-54" y="3" fill="#fff9ed" font-size="8.5" font-family="Cinzel" font-weight="bold" text-anchor="middle">Cheer Loud</text>
+
+                  <path d="M0,0 L-83.1,-48 A96,96 0 0,1 0,-96 Z" fill="#785816"/>
+                  <text x="-28" y="-46" fill="#fff9ed" font-size="8.5" font-family="Cinzel" font-weight="bold" transform="rotate(-30 -28,-46)" text-anchor="middle">Royal Toast</text>
+                </g>
+              </svg>
+
+              <button id="spin-wheel-btn" onclick="spinBlessingsWheel()" type="button" class="absolute z-10 w-16 h-16 rounded-full gold-foil-bg text-[#2a0610] font-cinzel text-xs font-extrabold uppercase tracking-wider border-2 border-[#2a0610] shadow-xl hover:scale-105 active:scale-95 transition cursor-pointer">
+                SPIN
+              </button>
+            </div>
+
+            <div id="wheel-result-box" class="mt-3 p-3 rounded-xl bg-[#2a0610] border border-[#f5df8a]/40 min-h-[58px] flex items-center justify-center">
+              <p id="wheel-result-text" class="font-cormorant italic text-lg text-[#f5df8a]">
+                Tap “SPIN” for a playful wedding blessing or prompt! ✨
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="text-center pb-10 pt-2">
+      <p id="footer-couple-names" class="font-script text-4xl gold-foil-text">Samia &amp; Subhan</p>
+      <p class="font-cinzel text-[11px] uppercase tracking-[0.3em] text-[#fff9ed]/75 mt-1">
+        With Royal Warmth &amp; Prayers for Samia &amp; Subhan
+      </p>
+    </footer>
+
+  </main>
+
+  <script>
+    const WEDDING_CONFIG = {
+      brideName: "Samia",
+      groomName: "Subhan",
+
+      coupleMainPhoto: "assets/couple-samia-subhan.jpg",
+      mehndiPhoto: "assets/event-mehndi.jpg",
+      baraatPhoto: "assets/event-baraat.jpg",
+      walimaPhoto: "assets/event-walima.jpg",
+
+      mehndiSong: "assets/mehndi-song.wav",
+      baraatSong: "assets/baraat-song.wav",
+      walimaSong: "assets/walima-song.wav",
+
+      events: {
+        mehndi: {
+          title: "Mehndi Ki Raat",
+          badge: "🌼 Mehndi Celebration",
+          urdu: "مہندی لگانے کی رات آ گئی",
+          description: "Phoolon ki khushbu, dholki ki thaap, aur khushiyon bhari mehfil Samia & Subhan ke sang.",
+          date: "Friday, 25 December 2026",
+          time: "7:30 PM Onwards",
+          venue: "The Royal Courtyard, Lahore",
+          dressCode: "Burgundy, Gold & Festive Hues",
+          note: "Dholki beats, henna & warm family merriment.",
+          songTitle: "Mehndi Dholki & Tappe ♪"
+        },
+        baraat: {
+          title: "Shahi Baraat & Nikah",
+          badge: "👑 Royal Baraat",
+          urdu: "تو مجھے قبول، میں تجھے قبول",
+          description: "Duaon aur shahi riwayat ke saath Subhan ki Baraat aur Nikah ki pur-waqar taqreeb.",
+          date: "Saturday, 26 December 2026",
+          time: "6:30 PM Sharp",
+          venue: "Royal Palm Grand Marquee, Lahore",
+          dressCode: "Royal Burgundy, Maroon & Antique Gold",
+          note: "Grand arrival to celebrate Samia & Subhan.",
+          songTitle: "Shahi Baraat & Shehnai ♪"
+        },
+        walima: {
+          title: "Dawat-e-Walima",
+          badge: "✨ Grand Walima",
+          urdu: "دعوتِ ولیمہ — محبتوں کا سفر",
+          description: "Nayi zindagi ke aaghaz par ek pur-kashish aur yaadgar Dawat-e-Walima.",
+          date: "Sunday, 27 December 2026",
+          time: "8:00 PM",
+          venue: "Pearl Continental Crystal Hall, Lahore",
+          dressCode: "Warm Ivory, Burgundy & Gold",
+          note: "Evening feast & heartfelt blessings for the couple.",
+          songTitle: "Walima Romantic Melody ♪"
+        }
+      }
+    };
+
+    function applyCoupleNames() {
+      const pairText = `${WEDDING_CONFIG.brideName} & ${WEDDING_CONFIG.groomName}`;
+      document.title = `${pairText} — Royal Wedding Invitation`;
+      const gateTitle = document.getElementById('gate-couple-title');
+      const heroNames = document.getElementById('hero-couple-names');
+      const footerNames = document.getElementById('footer-couple-names');
+      if (gateTitle) gateTitle.textContent = pairText;
+      if (heroNames) heroNames.textContent = pairText;
+      if (footerNames) footerNames.textContent = pairText;
+    }
+
+    function applyCouplePhoto() {
+      if (WEDDING_CONFIG.coupleMainPhoto) {
+        const cImg = document.getElementById('couple-photo');
+        cImg.src = WEDDING_CONFIG.coupleMainPhoto;
+        cImg.classList.remove('hidden');
+      }
+    }
+
+    function applySongSources() {
+      const map = {
+        mehndi: WEDDING_CONFIG.mehndiSong,
+        baraat: WEDDING_CONFIG.baraatSong,
+        walima: WEDDING_CONFIG.walimaSong
+      };
+      ['mehndi', 'baraat', 'walima'].forEach(ev => {
+        const el = document.getElementById(`audio-${ev}`);
+        if (el && map[ev]) {
+          el.src = map[ev];
+        }
+      });
+    }
+
+    function showToast(text) {
+      const box = document.getElementById('toast-box');
+      if (!box) return;
+      box.textContent = text;
+      box.classList.remove('opacity-0', '-translate-y-2');
+      box.classList.add('opacity-100', 'translate-y-0');
+      setTimeout(() => {
+        box.classList.remove('opacity-100', 'translate-y-0');
+        box.classList.add('opacity-0', '-translate-y-2');
+      }, 2800);
+    }
+
+    function showerPetals(count = 28) {
+      const icons = ['✨', '🌹', '🌸', '🌺', '🪙'];
+      for (let i = 0; i < count; i++) {
+        const p = document.createElement('div');
+        p.className = 'petal-particle text-xl sm:text-2xl select-none';
+        p.textContent = icons[Math.floor(Math.random() * icons.length)];
+        p.style.left = Math.random() * 100 + 'vw';
+        p.style.animationDuration = (3.2 + Math.random() * 3.2) + 's';
+        p.style.animationDelay = (Math.random() * 0.7) + 's';
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 7000);
+      }
+    }
+
+    let currentEventKey = 'mehndi';
+    let isPlaying = false;
+    let audioCtx = null;
+    let synthTimer = null;
+
+    const synthTunes = {
+      mehndi: { tempo: 270, wave: 'triangle', notes: [293.66, 329.63, 392.00, 440.00, 392.00, 329.63, 293.66, 261.63, 392.00, 440.00, 523.25, 440.00] },
+      baraat: { tempo: 360, wave: 'sine',     notes: [261.63, 329.63, 369.99, 392.00, 493.88, 523.25, 493.88, 392.00, 369.99, 329.63, 293.66, 261.63] },
+      walima: { tempo: 350, wave: 'sine',     notes: [220.00, 261.63, 329.63, 349.23, 329.63, 293.66, 261.63, 246.94, 220.00, 329.63, 392.00, 329.63] }
+    };
+
+    function getAudioContext() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playRoyalGateChime() {
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      const chimeNotes = [523.25, 659.25, 783.99, 1046.50];
+      chimeNotes.forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        const startTime = ctx.currentTime + idx * 0.14;
+        osc.frequency.setValueAtTime(freq, startTime);
+        gain.gain.setValueAtTime(0.001, startTime);
+        gain.gain.exponentialRampToValueAtTime(0.09, startTime + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0005, startTime + 1.1);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(startTime);
+        osc.stop(startTime + 1.15);
+      });
+    }
+
+    function stopAllAudio() {
+      ['mehndi', 'baraat', 'walima'].forEach(k => {
+        const a = document.getElementById(`audio-${k}`);
+        if (a) {
+          a.pause();
+          a.currentTime = 0;
+        }
+      });
+      if (synthTimer) {
+        clearInterval(synthTimer);
+        synthTimer = null;
+      }
+      isPlaying = false;
+      const eq = document.getElementById('music-eq');
+      const lbl = document.getElementById('music-status-label');
+      if (eq) eq.classList.remove('eq-playing');
+      if (lbl) lbl.textContent = 'Play Song';
+    }
+
+    function playSynthTone(freq, wave, dur) {
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = wave;
+      osc.frequency.setValueAtTime(freq, ctx.currentTime);
+      gain.gain.setValueAtTime(0.001, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.055, ctx.currentTime + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0008, ctx.currentTime + dur);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + dur);
+    }
+
+    function playEventAudio(evKey) {
+      stopAllAudio();
+      isPlaying = true;
+      const eq = document.getElementById('music-eq');
+      const lbl = document.getElementById('music-status-label');
+      if (eq) eq.classList.add('eq-playing');
+      if (lbl) lbl.textContent = `${evKey.toUpperCase()} ♪`;
+
+      const songMap = {
+        mehndi: WEDDING_CONFIG.mehndiSong,
+        baraat: WEDDING_CONFIG.baraatSong,
+        walima: WEDDING_CONFIG.walimaSong
+      };
+      const customAudio = songMap[evKey];
+      const audioEl = document.getElementById(`audio-${evKey}`);
+
+      if (customAudio && audioEl) {
+        audioEl.play().catch(() => startSynthFallback(evKey));
+      } else {
+        startSynthFallback(evKey);
+      }
+    }
+
+    function startSynthFallback(evKey) {
+      const tune = synthTunes[evKey];
+      let i = 0;
+      playSynthTone(tune.notes[0], tune.wave, (tune.tempo / 1000) * 1.4);
+      synthTimer = setInterval(() => {
+        i = (i + 1) % tune.notes.length;
+        playSynthTone(tune.notes[i], tune.wave, (tune.tempo / 1000) * 1.4);
+      }, tune.tempo);
+    }
+
+    function toggleMusic() {
+      if (isPlaying) {
+        stopAllAudio();
+      } else {
+        playEventAudio(currentEventKey);
+      }
+    }
+
+    const eventPhotos = {
+      mehndi: () => WEDDING_CONFIG.mehndiPhoto,
+      baraat: () => WEDDING_CONFIG.baraatPhoto,
+      walima: () => WEDDING_CONFIG.walimaPhoto
+    };
+
+    const themeStyles = {
+      mehndi: {
+        body: 'theme-mehndi',
+        panel: 'bg-gradient-to-br from-[#3b0918] via-[#2a0610] to-[#160208] text-[#fff9ed]',
+        badge: 'bg-[#f5df8a] text-[#2a0610]',
+        title: 'text-[#f5df8a]',
+        icon: '🌼'
+      },
+      baraat: {
+        body: 'theme-baraat',
+        panel: 'bg-gradient-to-br from-[#4a0b1d] via-[#2a0610] to-[#160208] text-[#fff9ed]',
+        badge: 'bg-[#d4af37] text-[#160208]',
+        title: 'text-[#f5df8a]',
+        icon: '👑'
+      },
+      walima: {
+        body: 'theme-walima',
+        panel: 'bg-gradient-to-br from-[#340815] via-[#22040d] to-[#120106] text-[#fff9ed]',
+        badge: 'bg-[#f5df8a] text-[#2a0610]',
+        title: 'text-[#f5df8a]',
+        icon: '✨'
+      }
+    };
+
+    function selectEvent(evKey, autoPlayMusic = true) {
+      currentEventKey = evKey;
+      const cfg = WEDDING_CONFIG.events[evKey];
+      const sty = themeStyles[evKey];
+
+      document.body.classList.remove('theme-mehndi', 'theme-baraat', 'theme-walima');
+      document.body.classList.add(sty.body);
+
+      ['mehndi', 'baraat', 'walima'].forEach(k => {
+        const btn = document.getElementById(`tab-${k}`);
+        if (!btn) return;
+        if (k === evKey) {
+          btn.className = 'px-5 py-2.5 rounded-full font-cinzel text-xs sm:text-sm font-bold uppercase tracking-wider transition cursor-pointer flex items-center gap-2 gold-foil-bg text-[#2a0610] shadow-lg scale-105';
+        } else {
+          btn.className = 'px-5 py-2.5 rounded-full font-cinzel text-xs sm:text-sm font-bold uppercase tracking-wider transition cursor-pointer flex items-center gap-2 text-[#fff9ed] hover:bg-white/10';
+        }
+      });
+
+      const panel = document.getElementById('event-panel');
+      if (panel) panel.className = `p-6 sm:p-12 transition-all duration-700 relative overflow-hidden ${sty.panel}`;
+
+      const badge = document.getElementById('ev-badge');
+      if (badge) {
+        badge.className = `inline-block px-4 py-1 rounded-full text-xs font-cinzel font-bold uppercase tracking-[0.22em] mb-3 ${sty.badge}`;
+        badge.textContent = cfg.badge;
+      }
+
+      const title = document.getElementById('ev-title');
+      if (title) {
+        title.className = `font-cormorant text-4xl sm:text-5xl font-bold ${sty.title}`;
+        title.textContent = cfg.title;
+      }
+
+      document.getElementById('ev-urdu').textContent = cfg.urdu;
+      document.getElementById('ev-desc').textContent = cfg.description;
+      document.getElementById('ev-date').textContent = cfg.date;
+      document.getElementById('ev-time').textContent = cfg.time;
+      document.getElementById('ev-venue').textContent = cfg.venue;
+      document.getElementById('ev-dress').textContent = cfg.dressCode;
+      document.getElementById('ev-note').textContent = cfg.note;
+      document.getElementById('ev-song-title').textContent = cfg.songTitle;
+
+      const evImg = document.getElementById('event-photo');
+      const chosenPhoto = eventPhotos[evKey]();
+      if (chosenPhoto && evImg) {
+        evImg.src = chosenPhoto;
+        evImg.classList.remove('hidden');
+      }
+
+      if (autoPlayMusic) {
+        playEventAudio(evKey);
+      }
+    }
+
+    let secretJootaIndex = Math.floor(Math.random() * 6);
+    let jootaFound = false;
+    let jootaTries = 0;
+
+    function renderJootaGrid() {
+      const grid = document.getElementById('joota-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      for (let i = 0; i < 6; i++) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'p-3.5 rounded-2xl bg-[#3d0918]/90 hover:bg-[#520d21] border-2 border-[#d4af37]/60 flex flex-col items-center justify-center gap-1.5 transition hover:scale-105 active:scale-95 cursor-pointer';
+        btn.innerHTML = `<span class="text-2xl sm:text-3xl">🛋️</span><span class="font-cinzel text-[10px] font-bold text-[#f5df8a]">Cushion ${i + 1}</span>`;
+        btn.onclick = () => handleJootaClick(i, btn);
+        grid.appendChild(btn);
+      }
+    }
+
+    function handleJootaClick(idx, btn) {
+      if (jootaFound || btn.disabled) return;
+      jootaTries++;
+      document.getElementById('joota-attempts').textContent = `Attempts: ${jootaTries}`;
+
+      if (idx === secretJootaIndex) {
+        jootaFound = true;
+        btn.innerHTML = `<span class="text-2xl sm:text-3xl">👞✨</span><span class="font-cinzel text-[10px] font-bold text-[#f5df8a]">Found!</span>`;
+        btn.classList.add('ring-4', 'ring-[#f5df8a]');
+        document.getElementById('joota-win-box').classList.remove('hidden');
+        document.getElementById('joota-badge').textContent = 'Shoe Found!';
+        showerPetals(28);
+        showToast('Mubarak! Subhan ka joota mil gaya! 👞🎉');
+      } else {
+        btn.disabled = true;
+        btn.classList.add('opacity-55');
+        btn.innerHTML = `<span class="text-2xl sm:text-3xl">🌸</span><span class="font-cinzel text-[10px] text-[#fff9ed]/80">Empty!</span>`;
+        showToast('Yahan sirf phool hain! Koi aur cushion check karein.');
+      }
+    }
+
+    function resetJootaGame() {
+      secretJootaIndex = Math.floor(Math.random() * 6);
+      jootaFound = false;
+      jootaTries = 0;
+      document.getElementById('joota-attempts').textContent = 'Attempts: 0';
+      document.getElementById('joota-badge').textContent = "Find Subhan's Shoe";
+      document.getElementById('joota-win-box').classList.add('hidden');
+      renderJootaGrid();
+    }
+
+    let wheelRotation = 0;
+    let isSpinning = false;
+
+    const wheelOutcomes = [
+      "💃 Fun Prompt: Show off a joyful dance step for Samia & Subhan!",
+      "📸 Fun Prompt: Snap a royal selfie with the wedding crew!",
+      "🍮 Blessing: May life be as sweet as wedding mithai for Samia & Subhan!",
+      "🤲 Blessing: Heartfelt duas for endless happiness, barakah & togetherness!",
+      "🎉 Fun Prompt: Lead the loudest cheer for Samia & Subhan tonight!",
+      "🥂 Blessing: Wishing Samia & Subhan a lifetime of laughter & warm memories!"
+    ];
+
+    function spinBlessingsWheel() {
+      if (isSpinning) return;
+      isSpinning = true;
+
+      const sliceIndex = Math.floor(Math.random() * 6);
+      const sliceCenterAngle = sliceIndex * 60 + 30;
+      const targetAngle = (360 - sliceCenterAngle) % 360;
+      const extraSpins = 5 * 360;
+
+      wheelRotation += extraSpins + ((targetAngle - (wheelRotation % 360) + 360) % 360);
+      const wheelEl = document.getElementById('blessings-wheel');
+      if (wheelEl) {
+        wheelEl.style.transform = `rotate(${wheelRotation}deg)`;
+      }
+
+      setTimeout(() => {
+        isSpinning = false;
+        const resultText = wheelOutcomes[sliceIndex];
+        document.getElementById('wheel-result-text').textContent = resultText;
+        showerPetals(20);
+        showToast('Wheel stopped! Enjoy your fun prompt or blessing ✨');
+      }, 4250);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      applyCoupleNames();
+      applyCouplePhoto();
+      applySongSources();
+      selectEvent('mehndi', false);
+      renderJootaGrid();
+
+      const gateOverlay = document.getElementById('gateOverlay');
+      const openBtn = document.getElementById('open-hall-btn');
+      let gateOpened = false;
+
+      function openShadiHallGate(evt) {
+        if (evt) {
+          evt.preventDefault();
+          evt.stopPropagation();
+        }
+        if (gateOpened || !gateOverlay) return;
+        gateOpened = true;
+
+        playRoyalGateChime();
+        gateOverlay.classList.add('gate-opened');
+        showerPetals(34);
+        selectEvent(currentEventKey, true);
+
+        setTimeout(() => {
+          gateOverlay.classList.add('gate-fading');
+        }, 950);
+
+        setTimeout(() => {
+          gateOverlay.style.display = 'none';
+        }, 1850);
+      }
+
+      if (openBtn) {
+        openBtn.addEventListener('click', openShadiHallGate, { passive: false });
+        openBtn.addEventListener('pointerup', openShadiHallGate, { passive: false });
+      }
+      if (gateOverlay) {
+        gateOverlay.addEventListener('click', openShadiHallGate, { passive: false });
+      }
+
+      const petalBtn = document.getElementById('petal-btn');
+      if (petalBtn) petalBtn.addEventListener('click', () => showerPetals(30));
+
+      const musicBtn = document.getElementById('music-toggle-btn');
+      if (musicBtn) musicBtn.addEventListener('click', toggleMusic);
+    });
+  </script>
+</body>
+</html>
